@@ -1,0 +1,25 @@
+services:
+  api:
+    build: .
+    environment:
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+    volumes:
+      - rental-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 6
+  nginx:
+    build: ./nginx
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:80"
+      - "127.0.0.1:8443:443"
+    volumes:
+      - rental-tls:/etc/nginx/tls
+volumes:
+  rental-data:
+  rental-tls:
