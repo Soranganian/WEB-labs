@@ -17,7 +17,7 @@ docker compose up --build -d
 docker compose ps
 ```
 
-Откройте [Swagger UI](https://localhost:8443/docs) и [статическую страницу](https://localhost:8443/static/index.html). Для localhost используется самоподписанный сертификат. Команды проверки, запуск без Docker и данные для демонстрации приведены в [инструкции проекта](labs/README.md).
+Откройте [Swagger UI](https://localhost:8443/docs) и [статическую страницу](https://localhost:8443/static/index.html). Для localhost используется самоподписанный сертификат. Команды проверки, запуск без Docker и данные для демонстрации  приведены в [инструкции проекта](labs/README.md).
 
 ## Что проверять
 
